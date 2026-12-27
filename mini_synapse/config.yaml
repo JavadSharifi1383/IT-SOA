@@ -1,0 +1,25 @@
+# The registry: every proxy service is described here, not in code.
+services:
+  orders:
+    max_per_minute: 60
+    in_sequence:
+      - log: {text: request}
+      - filter: {field: action, allowed: [create, confirm, reject, get]}
+    endpoint: {url: "http://127.0.0.1:9001/orders", format: json}
+    out_sequence:
+      - log: {text: response}
+
+  # The inventory system is "old": it speaks XML and uses other field names.
+  inventory:
+    max_per_minute: 60
+    in_sequence:
+      - log: {text: request}
+      - filter: {field: action, allowed: [check, reserve]}
+      - filter: {field: sku}
+      - transform: {rename: {sku: item_code, quantity: qty}}
+    endpoint: {url: "http://127.0.0.1:9002/inventory", format: xml}
+    out_sequence:
+      - transform:
+          rename: {item_code: sku, qty_on_hand: available}
+          cast: {available: int, reserved: bool}
+      - log: {text: response}

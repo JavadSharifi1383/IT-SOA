@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copy to: <MI_HOME>/repository/deployment/server/synapse-configs/default/api/ -->
+<api xmlns="http://ws.apache.org/ns/synapse" name="HelloAPI" context="/hello">
+    <resource methods="GET">
+        <inSequence>
+            <log level="custom">
+                <property name="message" value="HelloAPI called"/>
+            </log>
+            <payloadFactory media-type="json">
+                <format>{"message": "Hello from WSO2 MI"}</format>
+                <args/>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+    </resource>
+</api>

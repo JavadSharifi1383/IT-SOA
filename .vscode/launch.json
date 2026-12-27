@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Run the full demo", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_demo.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Run the tests", "type": "debugpy", "request": "launch", "module": "pytest", "args": ["-v"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ]
+}

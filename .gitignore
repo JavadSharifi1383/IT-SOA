@@ -1,0 +1,9 @@
+runtime/
+_to_delete/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+logs/
+report/pip-output.txt
+*.zip
